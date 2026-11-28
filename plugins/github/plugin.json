@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "github",
+  "version": "0.1.0",
+  "description": "Create GitHub pull requests and address pull request review comments.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GitHub",
+        "shortDescription": "Pull requests and review comments",
+        "category": "Developer Tools",
+        "capabilities": ["Instructions"]
+      }
+    }
+  }
+}

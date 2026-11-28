@@ -1,0 +1,3 @@
+interface:
+  display_name: "Resolve GitHub PR Comments"
+  short_description: "Fix review feedback and reply to pull request comments"
