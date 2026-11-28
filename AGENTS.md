@@ -19,6 +19,8 @@ Use the matching skill from the listed plugin when the task calls for it.
 | `git-repository` | `dkalchenko-git-branch` | Naming and creating a local branch when requested. |
 | `git-repository` | `dkalchenko-git-commit` | Reviewing and committing local changes or suggesting commit messages when requested. |
 | `git-repository` | `dkalchenko-git-push` | Pushing already committed changes to a remote branch when requested. |
+| `github` | `dkalchenko-github-pull-request-creation` | Pushing changes and opening a GitHub pull request when requested. |
+| `github` | `dkalchenko-github-pull-request-comments-resolve` | Resolving comments on a specified GitHub pull request or the latest one created in the repository. |
 | `user-prompt-handling` | `dkalchenko-code-generating-prompt-handling` | Confirming coding intent and reviewing proposed corrections before generating, modifying, or refactoring code. |
 
 Synchronize only enabled skills supplied by plugins from this marketplace. Remove confirmed disabled or uninstalled entries. Preserve instructions outside this block.
