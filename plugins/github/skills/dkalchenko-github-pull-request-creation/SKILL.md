@@ -5,6 +5,8 @@ description: Push the requested changes and open a GitHub pull request when the 
 
 # Create a GitHub pull request
 
+Use the GitHub CLI (`gh`) for all GitHub PR operations. Find existing PRs with `gh pr list`, and create or update them with `gh pr create` or `gh pr edit`. Pass the Markdown description with `--body-file`. Use Git for commits and pushes.
+
 Identify the repository, base branch, and PR head branch. Review the outgoing commits and local changes, commit any requested edits still pending, and push the head branch. Keep unrelated local work out of the PR. If an open PR already targets the same base from the same head, reuse it.
 
 Read the full PR diff from the merge base through the pushed head, including added, deleted, and renamed files. Use it to write the title and description.

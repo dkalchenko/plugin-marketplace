@@ -5,6 +5,8 @@ description: Address GitHub pull request feedback when the user asks to resolve 
 
 # Resolve GitHub pull request comments
 
+Use the GitHub CLI (`gh`) for all GitHub PR and review operations. Use `gh pr` for PR lookup and conversation comments. Use `gh api graphql` to read inline review threads, reply in a thread, and resolve it. Use Git for commits and pushes.
+
 Use the PR the user specifies. Otherwise, select the most recently **created** PR in the current repository by creation time. Read all pages of conversation comments, review summaries, inline threads, and replies. Use existing replies and resolution state to identify outstanding feedback.
 
 Prefix every GitHub comment or reply you post with `[Codex]`. Reply in the original thread when available. For conversation comments or review summaries without a reply thread, link the original comment in your PR reply.
