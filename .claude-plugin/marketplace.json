@@ -1,0 +1,45 @@
+{
+  "name": "plugin-marketplace",
+  "owner": {
+    "name": "dkalchenko"
+  },
+  "description": "Unity, C#, Git, and GitHub workflow skills.",
+  "plugins": [
+    {
+      "name": "project-architecture",
+      "source": "./plugins/project-architecture",
+      "description": "Organize Unity files and assemblies, apply naming rules, and remove unused project files.",
+      "category": "Developer Tools"
+    },
+    {
+      "name": "code-architecture",
+      "source": "./plugins/code-architecture",
+      "description": "Design Unity feature boundaries, review dependencies, and remove unused code.",
+      "category": "Developer Tools"
+    },
+    {
+      "name": "code-style",
+      "source": "./plugins/code-style",
+      "description": "Microsoft-based C# conventions that respect project style rules.",
+      "category": "Developer Tools"
+    },
+    {
+      "name": "git-repository",
+      "source": "./plugins/git-repository",
+      "description": "Review and commit scoped changes, create local branches, and push existing commits with Git.",
+      "category": "Developer Tools"
+    },
+    {
+      "name": "github",
+      "source": "./plugins/github",
+      "description": "Create GitHub pull requests and address pull request review comments.",
+      "category": "Developer Tools"
+    },
+    {
+      "name": "user-prompt-handling",
+      "source": "./plugins/user-prompt-handling",
+      "description": "Guide how to answer user prompts, confirm their interpretation, and propose corrections before generating code.",
+      "category": "Developer Tools"
+    }
+  ]
+}

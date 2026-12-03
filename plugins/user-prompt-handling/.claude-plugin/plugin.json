@@ -1,0 +1,10 @@
+{
+  "name": "user-prompt-handling",
+  "displayName": "User Prompt Handling",
+  "version": "0.1.2",
+  "description": "Guide how to answer user prompts, confirm their interpretation, and propose corrections before generating code.",
+  "author": {
+    "name": "dkalchenko"
+  },
+  "repository": "https://github.com/dkalchenko/plugin-marketplace"
+}

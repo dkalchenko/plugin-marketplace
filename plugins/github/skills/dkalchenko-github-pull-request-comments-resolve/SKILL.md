@@ -9,7 +9,7 @@ Use the GitHub CLI (`gh`) for all GitHub PR and review operations. Use `gh pr` f
 
 Use the PR the user specifies. Otherwise, select the most recently **created** PR in the current repository by creation time. Read all pages of conversation comments, review summaries, inline threads, and replies. Use existing replies and resolution state to identify outstanding feedback.
 
-Prefix every GitHub comment or reply you post with `[Codex]`. Reply in the original thread when available. For conversation comments or review summaries without a reply thread, link the original comment in your PR reply.
+Prefix every GitHub comment or reply you post with `[Codex]` when running in Codex or `[Claude]` when running in Claude Code. Reply in the original thread when available. For conversation comments or review summaries without a reply thread, link the original comment in your PR reply.
 
 - **Actionable feedback.** Work locally on the PR head branch. Related fixes may share a commit. Verify the changes, commit them, push to the PR head, and confirm the fix is present on GitHub. Then reply to each addressed comment with what changed and the commit SHA. Resolve a review thread only after replying and addressing every outstanding point in it.
 - **Non-actionable feedback.** Answer the question, explain why a change is unnecessary, or ask for the missing detail. Leave the thread open.

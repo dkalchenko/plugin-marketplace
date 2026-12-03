@@ -1,0 +1,10 @@
+{
+  "name": "code-architecture",
+  "displayName": "Code Architecture",
+  "version": "0.3.3",
+  "description": "Design Unity feature boundaries, review dependencies, and remove unused code.",
+  "author": {
+    "name": "dkalchenko"
+  },
+  "repository": "https://github.com/dkalchenko/plugin-marketplace"
+}

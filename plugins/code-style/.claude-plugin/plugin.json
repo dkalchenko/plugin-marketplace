@@ -1,0 +1,10 @@
+{
+  "name": "code-style",
+  "displayName": "Code Style",
+  "version": "0.3.9",
+  "description": "Microsoft-based C# conventions that respect project style rules.",
+  "author": {
+    "name": "dkalchenko"
+  },
+  "repository": "https://github.com/dkalchenko/plugin-marketplace"
+}

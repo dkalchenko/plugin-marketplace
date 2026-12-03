@@ -1,6 +1,6 @@
 # Plugin Marketplace
 
-Independently installable Codex plugins for `dkalchenko/plugin-marketplace`. Registering the marketplace makes plugins discoverable; install the ones you want.
+Independently installable Claude Code and Codex plugins for `dkalchenko/plugin-marketplace`. Registering the marketplace makes plugins discoverable; install the ones you want.
 
 | Plugin | Skills | Install selector |
 | --- | --- | --- |
@@ -13,7 +13,32 @@ Independently installable Codex plugins for `dkalchenko/plugin-marketplace`. Reg
 
 Code Architecture owns logical responsibilities; Project Architecture owns file and assembly organization. Their cleanup skills address different evidence: symbol reachability versus whole-file and Unity asset references. Plugins remain independently installable.
 
-## Install or refresh
+Both hosts use the same plugin folders and skills; each has its own catalog and manifests.
+
+## Install or refresh in Claude Code
+
+Register the published marketplace, or use `.` instead of the repository name to register a local checkout from its root:
+
+```powershell
+claude plugin marketplace add dkalchenko/plugin-marketplace
+```
+
+Install a plugin using its selector from the table, for example:
+
+```powershell
+claude plugin install git-repository@plugin-marketplace
+```
+
+The same commands work inside a session as `/plugin marketplace add` and `/plugin install`. After published changes, refresh the marketplace and the installed plugin, then restart Claude Code:
+
+```powershell
+claude plugin marketplace update plugin-marketplace
+claude plugin update git-repository@plugin-marketplace
+```
+
+Claude Code discovers skills from enabled plugins itself, so it does not need the routing reminders below.
+
+## Install or refresh in Codex
 
 Requirements: a Codex CLI supporting `codex plugin marketplace` and `codex plugin add`, plus Git with access to the repository. Node.js is needed for source validation and optional reminders; the reminder installer requires PowerShell 7.
 
@@ -50,7 +75,7 @@ codex plugin add git-repository@plugin-marketplace
 
 Refresh or restart the Codex host to load updated plugins. Editing marketplace source alone does not update installed copies. This local Codex marketplace is separate from the public ChatGPT plugin directory.
 
-## Optional AGENTS routing reminders
+## Optional AGENTS routing reminders (Codex only)
 
 The [installer](global-reminders/install.ps1) copies the reminder hook and [routing helper](global-reminders/skills/dkalchenko-manage-agents/SKILL.md) into the user's Codex home. It merges SessionStart, UserPromptSubmit, PreToolUse, and SubagentStart events into `hooks.json`, preserving unrelated hooks and backing up existing configuration. It does not grant hook trust.
 
@@ -86,15 +111,17 @@ Invoke `$dkalchenko-manage-agents` to reconcile routing explicitly. Installed pl
 ## Repository layout
 
 ```text
-.agents/plugins/marketplace.json
+.agents/plugins/marketplace.json     # Codex catalog
+.claude-plugin/marketplace.json      # Claude Code catalog
 AGENTS.md
 README.md
 plugins/
   <plugin>/
-    plugin.json                      # Or the existing .codex-plugin/plugin.json
+    plugin.json                      # Codex; or the existing .codex-plugin/plugin.json
+    .claude-plugin/plugin.json       # Claude Code
     skills/<skill>/
       SKILL.md
-      agents/openai.yaml
+      agents/openai.yaml             # Codex only
       references/                    # Only when supporting detail is useful
 global-reminders/
   install.ps1
@@ -111,17 +138,19 @@ Each plugin owns its manifest, version, and skills. There is no root `plugin.jso
 
 1. Add `plugins/<name>/plugin.json` and usable skills or tools. Use the portable Agent Plugins manifest for a new skills-only plugin; preserve an existing compatibility manifest unless a migration is needed.
 2. Add a unique entry to `.agents/plugins/marketplace.json` with the matching name, local source `./plugins/<name>`, installation policy `AVAILABLE`, authentication policy `ON_INSTALL`, and an appropriate category.
-3. Validate the source, publish through the repository's normal workflow, then refresh and install using `<name>@plugin-marketplace`.
+3. Add `plugins/<name>/.claude-plugin/plugin.json` with the same name, version, and description, and a matching entry in `.claude-plugin/marketplace.json` in the same order.
+4. Validate the source, publish through the repository's normal workflow, then refresh and install using `<name>@plugin-marketplace`.
 
-Keep names and existing skill invocation policies stable during ordinary edits. Bump only the versions of plugins whose packaged content changes.
+Keep names and existing skill invocation policies stable during ordinary edits. Bump only the versions of plugins whose packaged content changes, in both the Codex and Claude manifests.
 
 ## Validate source
 
 ```powershell
 node tests/marketplace.test.cjs
 node --test tests/skill-changes.test.cjs
+claude plugin validate .
 ```
 
-These checks validate the catalog and exercise skill changes, reference files, upgrades, per-chat state, inventory failures, the app-server protocol, and hook output. Also check edited skill metadata and relative links. Source checks do not verify installation, hook trust, credentials, or interactive model behavior.
+These checks validate the catalogs, keep the Codex and Claude manifests in sync, and exercise skill changes, reference files, upgrades, per-chat state, inventory failures, the app-server protocol, and hook output. Also check edited skill metadata and relative links. Source checks do not verify installation, hook trust, credentials, or interactive model behavior.
 
-References: [plugin packaging and marketplaces](https://developers.openai.com/plugins/build/plugins), [Codex hooks](https://learn.chatgpt.com/docs/hooks).
+References: [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces), [plugin packaging and marketplaces](https://developers.openai.com/plugins/build/plugins), [Codex hooks](https://learn.chatgpt.com/docs/hooks).

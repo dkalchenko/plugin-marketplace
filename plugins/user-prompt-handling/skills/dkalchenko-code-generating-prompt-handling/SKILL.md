@@ -9,7 +9,7 @@ Apply to requests that will generate or change code. Explanation-only requests a
 
 ## Question interface
 
-Use a host question tool with selectable options and free-text input, such as `request_user_input_async`. Respect tool mode restrictions and do not duplicate a built-in Other/free-text field. If no suitable UI exists, present the same options in text and accept a written answer.
+Use a host question tool with selectable options and free-text input, such as `request_user_input_async` in Codex or `AskUserQuestion` in Claude Code. Respect tool mode restrictions and do not duplicate a built-in Other/free-text field. If no suitable UI exists, present the same options in text and accept a written answer.
 
 A required answer must be submitted: preselection, silence, and timeouts are not confirmation. Read-only investigation may continue while waiting; code generation and implementation changes must wait.
 

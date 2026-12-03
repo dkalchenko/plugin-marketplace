@@ -1,0 +1,10 @@
+{
+  "name": "github",
+  "displayName": "GitHub",
+  "version": "0.1.2",
+  "description": "Create GitHub pull requests and address pull request review comments.",
+  "author": {
+    "name": "dkalchenko"
+  },
+  "repository": "https://github.com/dkalchenko/plugin-marketplace"
+}
